@@ -30,3 +30,29 @@ class RungeKutta3Tests(unittest.TestCase):
         for h in (0, -0.1, float("inf"), float("nan")):
             with self.subTest(h=h), self.assertRaises(ValueError):
                 RungeKutta3(h)
+
+
+class IntegrationTests(unittest.TestCase):
+    def test_grid_includes_report_times(self):
+        initial = Point(-5, 3)
+        solver = RungeKutta3(h=0.01)
+        path = solver.integrate(initial)
+        self.assertEqual(len(path.times), 101)
+        self.assertEqual(path.points[0], initial)
+        self.assertEqual(path.points[1], solver.step(0, initial))
+        for i in (0, 20, 60, 100):
+            self.assertEqual(path.position_at(i / 100), path.points[i])
+
+    def test_short_final_step(self):
+        path = RungeKutta3(0.3).integrate(Point(-3, 3))
+        self.assertEqual(len(path.times), 5)
+        self.assertEqual(path.times[-1], 1)
+        expected = RungeKutta3(0.1).step(0.9, path.points[-2])
+        self.assertAlmostEqual(path.points[-1].x1, expected.x1)
+        self.assertAlmostEqual(path.points[-1].x2, expected.x2)
+
+    def test_step_larger_than_interval(self):
+        initial = Point(-5, 1)
+        path = RungeKutta3(2).integrate(initial)
+        self.assertEqual(path.times, (0, 1))
+        self.assertEqual(path.points[-1], RungeKutta3(1).step(0, initial))
