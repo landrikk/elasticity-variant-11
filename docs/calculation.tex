@@ -1,0 +1,93 @@
+% Сборка из каталога docs: xelatex calculation.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,graphicx,booktabs,xcolor,fancyhdr}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\definecolor{ink}{HTML}{18354F}
+\definecolor{teal}{HTML}{076C62}
+\definecolor{muted}{HTML}{476076}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries ТЕОРИЯ УПРУГОСТИ}
+\fancyhead[R]{\small\sffamily\color{muted}Осень 2026\quad / \quad Вариант 11}
+\fancyfoot[L]{\small\sffamily\color{muted}Расчётная часть курсовой работы}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\subheading}[1]{\par\medskip{\sffamily\bfseries\large\color{teal}#1\par}}
+\newcommand{\captiontext}[1]{{\small\sffamily\color{muted}#1\par}}
+\raggedright
+\begin{document}
+\color{ink}
+\heading{Расчёт движения точек круга}
+В начальный момент круг радиуса 2 с центром $C_0=(-5,3)$ целиком лежит во второй четверти. Для каждой точки $X$ из области $(X_1+5)^2+(X_2-3)^2\leq 4$ найдём её положение $x(t)$ при $0\leq t\leq 1$.
+
+В заданном поле $v=(-A(t)x_1,B(t)x_2)$ функции равны $A(t)=-\cos(2t)$ и $B(t)=t$. После подстановки получаем задачу Коши
+\[
+  \dot{x}_1=x_1\cos(2t),\qquad \dot{x}_2=t x_2,\qquad x(0)=X.
+\]
+
+\subheading{Три стадии метода Рунге–Кутты}
+Обозначим через $x_n$ приближение к положению точки в момент $t_n=nh$. По таблице Бутчера №\,3 вычисляем три вектора скорости на каждом шаге.
+\[
+\begin{aligned}
+ k_1 &= v(t_n,x_n),\\
+ k_2 &= v(t_n+h/2,\,x_n+h k_1/2),\\
+ k_3 &= v(t_n+h,\,x_n+h(2k_2-k_1)),\\[2pt]
+ x_{n+1} &= x_n + \frac{h}{6}(k_1+4k_2+k_3).
+\end{aligned}
+\]
+В основном расчёте $h=0{,}01$. За 100 шагов получаем 101 положение каждой точки с учётом начального. Моментам $0{,}2$, $0{,}6$ и $1$ соответствуют узлы с номерами 20, 60 и 100.
+
+\subheading{Проверка точности}
+Интегрируя коэффициенты при $x_1$ и $x_2$ от 0 до $t$, получаем точное решение
+\[
+ x_1(t)=X_1\exp\!\left(\frac{\sin(2t)}{2}\right), \qquad
+ x_2(t)=X_2\exp\!\left(\frac{t^2}{2}\right).
+\]
+Для пяти точек на рисунке 1 вычислим максимальное евклидово расстояние $E(h)$ между численным и точным положениями по всем точкам и узлам сетки. Наблюдаемый порядок равен $p=\log_2(E(2h)/E(h))$.
+
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Шаг $h$ & Число шагов & Ошибка $E(h)$ & Порядок $p$\\
+\midrule
+$0{,}0400$ & 25  & $6{,}0484\cdot10^{-5}$ & —\\
+$0{,}0200$ & 50  & $7{,}6643\cdot10^{-6}$ & $2{,}9803$\\
+$0{,}0100$ & 100 & $9{,}6457\cdot10^{-7}$ & $2{,}9902$\\
+$0{,}0050$ & 200 & $1{,}2098\cdot10^{-7}$ & $2{,}9951$\\
+$0{,}0025$ & 400 & $1{,}5148\cdot10^{-8}$ & $2{,}9976$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+При уменьшении шага вдвое ошибка убывает примерно в восемь раз. Это согласуется с третьим порядком метода. На выбранной сетке с шагом $0{,}01$ максимальная ошибка для пяти точек меньше $10^{-6}$.
+
+\newpage
+\heading{Траектории материальных точек}
+Проследим за центром $C$ и четырьмя точками на границе круга. В начальный момент их координаты равны $A=(-7,3)$, $B=(-3,3)$, $D=(-5,1)$ и $E=(-5,5)$. Масштаб по обеим осям одинаков.
+
+{\centering\includegraphics[width=.90\linewidth]{trajectories.png}\par}
+\captiontext{Рисунок 1. Оранжевая кривая показывает движение центра, зелёные кривые — движение граничных точек. Пустые кружки отмечают начало движения, ромбы — конец.}
+
+\subheading{Положение центра круга}
+\begin{center}
+\begin{tabular*}{.79\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Время $t$ & Координата $x_1$ & Координата $x_2$\\
+\midrule
+$0$ & $-5{,}000000$ & $3{,}000000$\\
+$0{,}2$ & $-6{,}074788$ & $3{,}060604$\\
+$0{,}6$ & $-7{,}968191$ & $3{,}591652$\\
+$1$ & $-7{,}878100$ & $4{,}946164$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+В начале движения все точки смещаются влево, так как $x_1<0$ и $\cos(2t)>0$. При $t=\pi/4\approx 0{,}7854$ горизонтальная скорость обращается в нуль. Центр достигает крайнего левого положения $x_1=-5e^{1/2}\approx -8{,}2436$ и затем движется вправо.
+
+Вертикальная скорость $t x_2$ положительна при $t>0$. Поэтому после поворота точки продолжают подниматься. К концу расчёта центр смещается примерно на $2{,}8781$ влево и на $1{,}9462$ вверх относительно начального положения.
+\end{document}
