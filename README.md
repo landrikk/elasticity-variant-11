@@ -58,6 +58,23 @@ $$
 
 Классы точки, траектории и тела хранятся в `models/`, а операции над ними — в `operations/`. Общее представление положения точки — `Point(x1, x2)` из `models.point`. При перемещении создаём новую точку, чтобы сохранить предыдущие положения для графика траектории.
 
+### Как вычислить скорость точки
+
+Пример для Python 3.9 и выше. Запускайте из корня репозитория. Достаточно стандартной библиотеки Python.
+
+```python
+from models.point import Point
+from operations.velocity_field import VelocityField
+
+center = Point(-5, 3)
+field = VelocityField(t=0)
+print(field.velocity_at(center))  # (-5.0, 0)
+```
+
+В начальный момент центр движется влево. Чтобы построить поле на сетке при заданном времени, создайте один объект `VelocityField` и вызовите `velocity_at` для каждой точки сетки.
+
+Запуск тестов из корня проекта — `python3 -m unittest discover -s tests -v`.
+
 ### Предлагаемый план работы
 
 | Этап | landrikk | kirkad1337-oss |
