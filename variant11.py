@@ -5,6 +5,7 @@ from models.point import Point
 STEP = 0.01
 REPORT_TIMES = (0.2, 0.6, 1.0)
 CENTER = Point(-5, 3)
+RADIUS = 2
 # Контрольная выборка для проверки метода и иллюстрации движения.
 SAMPLE_POINTS = {
     "C": CENTER,
