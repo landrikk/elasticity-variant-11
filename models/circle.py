@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from math import cos, hypot, isfinite, pi, sin
+from typing import Optional
 
 from models.point import Point
 
@@ -32,7 +33,7 @@ class Circle:
         return x_min <= 0 <= x_max or y_min <= 0 <= y_max
 
     @property
-    def quadrant(self) -> int | None:
+    def quadrant(self) -> Optional[int]:
         """Номер четверти, если круг целиком лежит внутри неё, иначе None."""
         if self.touches_axes:
             return None
