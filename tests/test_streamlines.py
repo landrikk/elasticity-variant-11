@@ -1,10 +1,10 @@
 import unittest
-from math import cos
+from math import cos, exp, pi
 
 from models.point import Point
 from operations.streamlines import trace_streamline
 from operations.velocity_field import VelocityField
-from variant11 import X_LIMITS, Y_LIMITS
+from variant11 import STREAMLINE_STEP, X_LIMITS, Y_LIMITS
 
 
 class StreamlineTests(unittest.TestCase):
@@ -36,6 +36,20 @@ class StreamlineTests(unittest.TestCase):
         line = trace_streamline(VelocityField(0), Point(-6, 4), step=0.01)
         for point in line:
             self.assertAlmostEqual(point.x2, 4, places=9)
+
+    def test_vertical_streamline_at_turning_time(self):
+        # При cos(2t) = 0 нельзя делить на v1. Проверяем решение по параметру s.
+        t = pi / 4
+        start = Point(-6, 4)
+        line = trace_streamline(VelocityField(t), start)
+        origin = line.index(start)
+        self.assertGreater(origin, 0)
+        self.assertLess(origin, len(line) - 1)
+        for i, point in enumerate(line):
+            s = (i - origin) * STREAMLINE_STEP
+            expected_y = start.x2 * exp(t * s)
+            self.assertAlmostEqual(point.x1, start.x1, delta=1e-12)
+            self.assertAlmostEqual(point.x2 / expected_y, 1, delta=2e-6)
 
     def test_invalid_parameters(self):
         field = VelocityField(0.2)

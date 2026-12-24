@@ -3,6 +3,8 @@
 from models.point import Point
 
 STEP = 0.01
+# Шаг по параметру линии тока при фиксированном времени.
+STREAMLINE_STEP = 0.02
 REPORT_TIMES = (0.2, 0.6, 1.0)
 CENTER = Point(-5, 3)
 RADIUS = 2

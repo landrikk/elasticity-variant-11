@@ -1,6 +1,6 @@
 """Парные графики поля скоростей и линий тока для выбранных моментов."""
 
-from math import cos
+from math import cos, isclose
 from pathlib import Path
 
 from matplotlib.figure import Figure
@@ -28,7 +28,9 @@ def streamline_seeds(t: float) -> tuple[Point, ...]:
     seeds: list[Point] = []
 
     # Поток выходит через левую границу, пока cos(2t) > 0.
-    if cos(2 * t) > 0:
+    # При t = π/4 из-за округления cos(2t) чуть больше нуля.
+    horizontal = cos(2 * t)
+    if horizontal > 0 and not isclose(horizontal, 0, abs_tol=1e-14):
         bottom = y_min + 0.6
         top = y_max - 0.6
         for y in _linspace(bottom, top, 8):
@@ -76,7 +78,7 @@ class FlowPlot:
 
         field = VelocityField(t)
         for seed in streamline_seeds(t):
-            line = trace_streamline(field, seed, step=0.02, length=8.0)
+            line = trace_streamline(field, seed)
             line_ax.plot(
                 [p.x1 for p in line], [p.x2 for p in line],
                 color=self.line_color, linewidth=1.7,

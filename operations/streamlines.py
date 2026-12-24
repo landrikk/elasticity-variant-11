@@ -4,7 +4,7 @@ from math import ceil, isfinite
 
 from models.point import Point
 from operations.velocity_field import VelocityField
-from variant11 import X_LIMITS, Y_LIMITS
+from variant11 import STREAMLINE_STEP, X_LIMITS, Y_LIMITS
 
 
 def _inside(
@@ -37,7 +37,7 @@ def _step(field: VelocityField, point: Point, h: float) -> Point:
 def trace_streamline(
     field: VelocityField,
     start: Point,
-    step: float = 0.02,
+    step: float = STREAMLINE_STEP,
     length: float = 8.0,
     x_limits: tuple[float, float] = X_LIMITS,
     y_limits: tuple[float, float] = Y_LIMITS,
